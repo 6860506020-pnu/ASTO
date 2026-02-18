@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trees Project - Midterm Edition</title>
+    <style>
+        /* --- CSS: ตกแต่งให้สวยงาม --- */
+        :root {
+            --primary-color: #2ecc71;
+            --bg-color: #f0f2f5;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* โครงสร้าง Tree */
+        ul.tree, ul.tree ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        ul.tree ul {
+            margin-left: 25px; /* ระยะห่างของกิ่ง */
+            border-left: 2px solid #ddd; /* เส้นเชื่อมแนวตั้ง */
+        }
+
+        li {
+            margin: 10px 0;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        /* เส้นเชื่อมแนวนอน */
+        li::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 15px;
+            height: 2px;
+            background: #ddd;
+        }
+
+        /* ปุ่มกด ย่อ/ขยาย */
+        .caret {
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-color);
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: all 0.2s;
+        }
+
+        .caret:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .caret::before {
+            content: "▶";
+            display: inline-block;
+            margin-right: 8px;
+            transition: transform 0.3s;
+        }
+
+        .caret-down::before {
+            transform: rotate(90deg);
+        }
+
+        /* ซ่อนกิ่งก้าน */
+        .nested {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            opacity: 0;
+        }
+
+        .active {
+            max-height: 500px; /* ปรับตามความยาวเนื้อหา */
+            opacity: 1;
+            transition: max-height 0.6s ease-in, opacity 0.4s;
+        }
+
+        .leaf {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <h1>🌳 My Tree Data</h1>
+        
+        <ul class="tree">
+            <li>
+                <span class="caret">ROOT: สิ่งมีชีวิต</span>
+                <ul class="nested">
+                    <li>
+                        <span class="caret">🍎 ผลไม้</span>
+                        <ul class="nested">
+                            <li class="leaf">Apple</li>
+                            <li class="leaf">Banana</li>
+                            <li class="leaf">Mango</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <span class="caret">🥦 ผักสวนครัว</span>
+                        <ul class="nested">
+                            <li class="leaf">Cabbage</li>
+                            <li class="leaf">Carrot</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <span class="caret">🐾 สัตว์</span>
+                        <ul class="nested">
+                            <li class="leaf">Dog</li>
+                            <li class="leaf">Cat</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // JavaScript สำหรับลูกเล่น Click เพื่อกางออก
+        document.addEventListener("DOMContentLoaded", function() {
+            var toggler = document.getElementsByClassName("caret");
+            
+            for (var i = 0; i < toggler.length; i++) {
+                toggler[i].addEventListener("click", function() {
+                    // เปิด/ปิด รายการลูก
+                    var nestedList = this.parentElement.querySelector(".nested");
+                    if (nestedList) {
+                        nestedList.classList.toggle("active");
+                        this.classList.toggle("caret-down");
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
